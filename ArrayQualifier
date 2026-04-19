@@ -1,0 +1,98 @@
+/*With array ( 3, 8, 2, 5, 7, 8, 3 ):
+The min element has index 2 and value 2
+The max element has index 1 and value 8
+
+With array ( 5.5, 2.7, 3.3, 7.6, 1.2, 8.8, 6.6 ):
+The min element has index 4 and value 1.2
+The max element has index 5 and value 8.8*/
+#include <iostream>
+#include <vector>
+#include <utility>
+template <typename T>
+void printArray (const std::vector<T>& arr)
+{
+    for (const auto& element : arr)
+    {
+        std::cout << element << ", ";
+    }
+}
+
+template <typename T>
+T findIndex (const std::vector<T>& arr, T n)
+{
+    int index{};
+    for (const T& currentIndex : arr)
+    {
+        if (n == currentIndex)
+        {
+            return index;
+        }
+        index += 1;
+    }
+    std::cout << "\nNot found!";
+    return -1;
+}
+
+template <typename T>
+std::pair<T,T> returnMinElement (const std::vector<T>& arr)
+{//process
+if (arr.empty())
+    {
+        return{};
+    }
+    T minIndex{arr[0]};
+    
+    for (const T& currentIndex : arr)
+    {
+        if (currentIndex < minIndex)
+        {
+            minIndex = currentIndex;
+        }
+    }
+    
+    return {minIndex,findIndex(arr, minIndex)};
+}
+
+template <typename T>
+std::pair<T,T> returnMaxElement (const std::vector<T>& arr)
+{
+    if (arr.empty())
+    {
+        return{};
+    }
+    T maxIndex{arr[0]};
+    
+    for (const T& currentIndex : arr)
+    {
+        if (currentIndex > maxIndex)
+        {
+            maxIndex = currentIndex;
+        }
+    }
+    
+    return {maxIndex,findIndex(arr, maxIndex)};
+}
+    
+template <typename T>
+std::pair<T,T> analyseIndex(const std::vector<T>& arr1)
+{
+    
+    
+    std::cout << "\nWith array( ";
+    printArray<T>(arr1);
+    std::cout << " )";
+    std::cout << "\nThe min element has index " << returnMinElement(arr1).first << " and value " << returnMinElement(arr1).second << ".";
+    std::cout << "\nThe max element has index " << returnMaxElement(arr1).first << " and value " << returnMaxElement(arr1).second << ".";
+    
+    return {returnMinElement(arr1).first, returnMaxElement(arr1).first};
+}
+
+int main()
+{
+    std::vector v1 { 3, 8, 2, 5, 7, 8, 3 };
+std::vector v2 { 5.5, 2.7, 3.3, 7.6, 1.2, 8.8, 6.6 };
+    analyseIndex (v1);
+    analyseIndex (v2);
+    return 0;
+}
+    
